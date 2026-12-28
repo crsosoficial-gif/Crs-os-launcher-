@@ -1,0 +1,36 @@
+name: Probar launcher
+on:
+  push:
+    branches: [pruebas]
+    paths: ["test/**", ".github/workflows/test.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download launcher-1.0-6 -p '*.apk' -O app.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: python3 test/ui.py
+      - name: Guardar capturas
+        run: |
+          cp -r shots /tmp/shots
+          git checkout --orphan capturas-android
+          git rm -rfq .
+          rm -rf shots app.apk
+          cp /tmp/shots/* .
+          git add ./*.png errores.txt
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Capturas del launcher"
+          git push -f origin capturas-android
