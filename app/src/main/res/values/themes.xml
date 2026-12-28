@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.CRS" parent="android:Theme.DeviceDefault.NoActionBar" />
+</resources>
