@@ -1,4 +1,4 @@
-# CRS OS Launcher 1.0 — Ilias Music
+# CRS OS Launcher 1.0 — crs os 
 *Easy. Secure. Reliable.*
 
 ## Obtener el APK
