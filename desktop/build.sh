@@ -9,13 +9,15 @@ lb config \
   --distribution trixie --architectures amd64 --binary-images iso-hybrid \
   --archive-areas "main contrib non-free-firmware" --debian-installer none \
   --iso-volume CRS_OS --image-name crs-os --chroot-squashfs-compression-type xz \
+  --firmware-chroot false --firmware-binary false --apt-indices false --memtest none \
   --bootappend-live "boot=live components quiet splash locales=es_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid hostname=crs-os username=crs user-fullname=CRS"
 
 cat > config/package-lists/crs.list.chroot <<'LIST'
 plasma-desktop plasma-workspace sddm sddm-theme-breeze systemsettings kscreen powerdevil
 plasma-nm plasma-pa plasma-discover dolphin konsole kate ark gwenview okular kde-spectacle
 firefox-esr firefox-esr-l10n-es-es network-manager pipewire-audio
-firmware-linux firmware-iwlwifi firmware-realtek locales
+firmware-amd-graphics firmware-intel-graphics firmware-misc-nonfree firmware-sof-signed locales
+firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 firmware-mediatek
 calamares calamares-settings-debian
 LIST
 
