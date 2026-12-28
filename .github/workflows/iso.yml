@@ -1,0 +1,18 @@
+name: ISO CRS OS
+on:
+  workflow_dispatch:
+  push:
+    branches: [crs-os-desktop]
+    paths: ["desktop/**", ".github/workflows/iso.yml"]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm --privileged -v "$PWD:/w" debian:trixie /w/desktop/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crs-os-iso
+          path: crs-os-1.0.iso
+          compression-level: 0
