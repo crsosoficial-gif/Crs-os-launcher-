@@ -8,6 +8,8 @@ jobs:
   iso:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - run: docker run --rm --privileged -v "$PWD:/w" debian:trixie /w/desktop/build.sh
@@ -16,3 +18,9 @@ jobs:
           name: crs-os-iso
           path: crs-os-1.0.iso
           compression-level: 0
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "crs-os-1.0-$GITHUB_RUN_NUMBER" crs-os-1.0.iso --target "$GITHUB_SHA" \
+            --title "CRS OS 1.0 (ISO para PC)" --notes "ISO arrancable de 64 bits. Versión de prueba."

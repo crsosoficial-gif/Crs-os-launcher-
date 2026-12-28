@@ -8,7 +8,7 @@ mkdir -p /tmp/crs && cd /tmp/crs
 lb config \
   --distribution trixie --architectures amd64 --binary-images iso-hybrid \
   --archive-areas "main contrib non-free-firmware" --debian-installer none \
-  --iso-volume CRS_OS --image-name crs-os \
+  --iso-volume CRS_OS --image-name crs-os --chroot-squashfs-compression-type xz \
   --bootappend-live "boot=live components quiet splash locales=es_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid hostname=crs-os username=crs user-fullname=CRS"
 
 cat > config/package-lists/crs.list.chroot <<'LIST'
